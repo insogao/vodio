@@ -1,0 +1,80 @@
+{
+  "mcpServers": {
+    "zai-mcp-server": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@z_ai/mcp-server"
+      ],
+      "env": {
+        "Z_AI_API_KEY": "YOUR_Z_AI_API_KEY",
+        "Z_AI_MODE": "ZHIPU"
+      }
+    }
+  }
+}
+
+
+api_key="YOUR_Z_AI_API_KEY"
+
+
+Z_AI_API_KEY="YOUR_Z_AI_API_KEY" Z_AI_MODE="ZHIPU" npx @z_ai/mcp-server
+
+
+
+大模型部分的地址和模型名称参考下面的curl
+curl -X POST "https://open.bigmodel.cn/api/paas/v4/chat/completions" \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer YOUR_Z_AI_API_KEY" \
+    -d '{
+        "model": "glm-4.6",
+        "messages": [
+        {
+            "role": "user",
+            "content": "作为一名营销专家，请为我的产品创作一个吸引人的口号"
+        },
+        {
+            "role": "assistant",
+            "content": "当然，要创作一个吸引人的口号，请告诉我一些关于您产品的信息"
+        },
+        {
+            "role": "user",
+            "content": "智谱AI 开放平台"
+        }
+            ],
+            "thinking": {
+            "type": "enabled"
+        },
+            "max_tokens": 65536,
+            "temperature": 1.0
+        }'
+
+流式
+
+        curl -X POST "https://open.bigmodel.cn/api/paas/v4/chat/completions" \
+    -H "Content-Type: application/json" \
+    -H "Authorization: YOUR_Z_AI_API_KEY" \
+    -d '{
+        "model": "glm-4.6",
+        "messages": [
+        {
+            "role": "user",
+            "content": "作为一名营销专家，请为我的产品创作一个吸引人的口号"
+        },
+        {
+            "role": "assistant",
+            "content": "当然，要创作一个吸引人的口号，请告诉我一些关于您产品的信息"
+        },
+        {
+            "role": "user",
+            "content": "智谱AI开放平台"
+        }
+            ],
+            "thinking": {
+            "type": "enabled"
+        },
+            "stream": true,
+            "max_tokens": 65536,
+            "temperature": 1.0
+        }'

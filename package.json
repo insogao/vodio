@@ -1,0 +1,23 @@
+{
+  "name": "mcp-video-analysis",
+  "version": "1.0.0",
+  "description": "Video analysis using LangChain with Z.ai MCP server",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "analyze": "node analyze-video-direct.js",
+    "analyze:agent": "node analyze-video.js",
+    "recreate": "node analyze-for-recreation.js"
+  },
+  "dependencies": {
+    "@langchain/mcp-adapters": "^1.0.0",
+    "@langchain/openai": "^1.0.0",
+    "@langchain/core": "^1.0.2",
+    "@langchain/langgraph": "^1.0.1",
+    "langchain": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}

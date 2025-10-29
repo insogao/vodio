@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__chrome-devtools__list_pages",
+      "mcp__chrome-devtools__navigate_page",
+      "mcp__chrome-devtools__take_snapshot",
+      "mcp__chrome-devtools__fill",
+      "mcp__chrome-devtools__click",
+      "mcp__chrome-devtools__evaluate_script",
+      "mcp__chrome-devtools__wait_for",
+      "mcp__chrome-devtools__take_screenshot",
+      "WebFetch(domain:docs.langchain.com)",
+      "WebSearch",
+      "Bash(npm view:*)",
+      "Bash(npm install)",
+      "Bash(node:*)",
+      "Bash(chmod:*)",
+      "Bash(./trim-video.sh:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
